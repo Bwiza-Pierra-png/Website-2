@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÉTUDRE · couture numérique</title>
+  <!-- Font Awesome 6 (sharp, minimal) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- refined type: Didot / Inter match -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- RESET / VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: #f7f5f2;
+      --pure-black: #0b0b0b;
+      --rich-black: #121212;
+      --off-black: #23201e;
+      --pure-white: #ffffff;
+      --bone: #f1ede8;
+      --gold: #9b8648;         /* muted gold – serious */
+      --gold-light: #bdab7a;
+      --gold-dark: #786d43;
+      --stone: #5a5653;
+      --smoke: #e5ded7;
+      --border-light: #dbd2c9;
+      --shadow-card: 0 18px 40px -14px rgba(0, 0, 0, 0.12);
+      --shadow-hover: 0 28px 55px -16px rgba(0, 0, 0, 0.25);
+      --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--background);
+      color: var(--off-black);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- TYPOGRAPHY (serious, editorial) ---------- */
+    h1, h2, h3, h4, .serif {
+      font-family: var(--serif);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(3.2rem, 10vw, 6rem);
+      font-weight: 500;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--gold-light);
+      padding-bottom: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h3 {
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      font-family: var(--serif);
+    }
+
+    .section-sub {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 4%;
+    }
+
+    /* ---------- NAVIGATION (black / gold, serious) ---------- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 11, 0.98);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 1.2rem 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 200;
+      border-bottom: 1px solid rgba(189, 171, 122, 0.2);
+    }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+    .logo span {
+      color: white;
+      font-weight: 300;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3.5rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+    }
+
+    .nav-links a {
+      color: #dad6d0;
+      text-decoration: none;
+      transition: var(--transition);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+      border-bottom-color: var(--gold-light);
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 1.6rem;
+      color: #dad6d0;
+      font-size: 1.1rem;
+    }
+
+    .nav-icons i {
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nav-icons i:hover {
+      color: var(--gold);
+    }
+
+    /* ---------- HERO (full-bleed, high-fashion) ---------- */
+    .hero {
+      background: linear-gradient(120deg, #0f0f0f 0%, #1d1a17 100%);
+      min-height: 85vh;
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+    }
+
+    .hero-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.75;
+      mix-blend-mode: luminosity;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      padding: 5% 6% 8%;
+      color: white;
+      max-width: 800px;
+    }
+
+    .hero-pre {
+      font-size: 0.8rem;
+      letter-spacing: 6px;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 {
+      color: white;
+      font-weight: 400;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-line {
+      width: 120px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0 2rem;
+    }
+
+    .hero-btn {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: white;
+      padding: 1rem 3.2rem;
+      font-size: 0.8rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.4s;
+    }
+
+    .hero-btn:hover {
+      background: var(--gold);
+      color: black;
+    }
+
+    /* ---------- CARD GRID (serious product layout) ---------- */
+    .grid-4,
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem 2rem;
+    }
+
+    .product-card {
+      background: var(--pure-white);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      cursor: default;
+      border: 1px solid transparent;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold-light);
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #ded9d1;
+      overflow: hidden;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s ease;
+    }
+
+    .product-card:hover .card-image img {
+      transform: scale(1.07);
+    }
+
+    .card-detail {
+      padding: 1.5rem 1.2rem 2rem;
+    }
+
+    .card-detail h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+
+    .card-detail .desc {
+      color: var(--stone);
+      font-size: 0.85rem;
+      font-weight: 300;
+      margin: 0.4rem 0 0.8rem;
+      line-height: 1.5;
+    }
+
+    .price {
+      font-size: 1.4rem;
+      font-weight: 350;
+      color: var(--gold-dark);
+      margin: 1rem 0 1.2rem;
+      font-family: var(--serif);
+    }
+
+    .add-btn {
+      background: transparent;
+      border: 1px solid var(--off-black);
+      padding: 0.75rem 0;
+      width: 100%;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.75rem;
+      transition: 0.3s;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .add-btn:hover {
+      background: var(--off-black);
+      color: var(--gold-light);
+      border-color: var(--off-black);
+    }
+
+    /* editorial section */
+    .collection-banner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: white;
+      border: 1px solid var(--smoke);
+      margin: 5rem 0;
+    }
+
+    .banner-item {
+      padding: 3.5rem;
+    }
+
+    .banner-item:first-child {
+      border-right: 1px solid var(--smoke);
+    }
+
+    .banner-item .small-heading {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    /* pages */
+    .page {
+      display: none;
+    }
+
+    .page.active-page {
+      display: block;
+    }
+
+    /* shop page */
+    .section {
+      padding: 5rem 4%;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    /* about / contact minimal */
+    .about-luxe {
+      background: white;
+      padding: 4rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .contact-block {
+      background: white;
+      padding: 3.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin: 1.8rem 0;
+    }
+
+    .contact-item i {
+      color: var(--gold-dark);
+      font-size: 1.4rem;
+      width: 2rem;
+    }
+
+    /* footer */
+    .footer {
+      background: var(--rich-black);
+      color: #aca59d;
+      padding: 3rem 4%;
+      margin-top: 5rem;
+      border-top: 1px solid #2b2825;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social i {
+      font-size: 1.5rem;
+      margin-left: 2rem;
+      color: #7f786f;
+      transition: 0.2s;
+    }
+
+    .social i:hover {
+      color: var(--gold);
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.8rem;
+      }
+      .collection-banner {
+        grid-template-columns: 1fr;
+      }
+      .banner-item:first-child {
+        border-right: 0;
+        border-bottom: 1px solid var(--smoke);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">ÉTUDRE<span>.</span></div>
+    <div class="nav-links">
+      <a href="#" data-page="home" class="active">HOME</a>
+      <a href="#" data-page="shop">SHOP</a>
+      <a href="#" data-page="gallery">GALLERY</a>
+      <a href="#" data-page="about">ABOUT</a>
+      <a href="#" data-page="contact">CONTACT</a>
+    </div>
+    <div class="nav-icons">
+      <i class="fas fa-search"></i>
+      <i class="fas fa-user"></i>
+      <i class="fas fa-shopping-bag"></i>
+    </div>
+  </nav>
+
+  <!-- HOME page -->
+  <div id="home-page" class="page active-page">
+    <section class="hero">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format" alt="minimal fashion">
+      <div class="hero-content">
+        <div class="hero-pre">AUTUMN 2025</div>
+        <h1>COUTURE<br>RÉDUITE</h1>
+        <div class="hero-line"></div>
+        <button class="hero-btn">VIEW COLLECTION</button>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- featured collections / editorial grid -->
+      <div style="margin: 5rem 0 3rem;">
+        <h2>PRÊT-À-PORTER</h2>
+        <div class="grid-4">
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format" alt="dress"></div>
+            <div class="card-detail"><h3>asymmetric dress</h3><div class="desc">silk georgette, pleated</div><div class="price">€ 1.450</div><button class="add-btn"><i class="fas fa-plus"></i> ADD</button></div>
+          </div>
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=600&auto=format" alt="coat"></div>
+            <div class="card-detail"><h3>double wool coat</h3><div class="desc">camel, oversize</div><div class="price">€ 2.200</div><button class="add-btn"><i class="fas fa-plus"></i> ADD</button></div>
+          </div>
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=600&auto=format" alt="bag"></div>
+            <div class="card-detail"><h3>structured tote</h3><div class="desc">calf leather, gold hardware</div><div class="price">€ 2.950</div><button class="add-btn"><i class="fas fa-plus"></i> ADD</button></div>
+          </div>
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&auto=format" alt="gown"></div>
+            <div class="card-detail"><h3>pleated gown</h3><div class="desc">midnight, floor-length</div><div class="price">€ 3.100</div><button class="add-btn"><i class="fas fa-plus"></i> ADD</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- trending / minimalist row -->
+      <div style="margin: 6rem 0;">
+        <h2>TENDANCES</h2>
+        <div class="grid-3">
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600&auto=format" alt="trench"></div>
+            <div class="card-detail"><h3>asymmetric trench</h3><div class="desc">cotton poplin</div><div class="price">€ 1.780</div><button class="add-btn">ADD</button></div>
+          </div>
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&auto=format" alt="suit"></div>
+            <div class="card-detail"><h3>pinstripe suit</h3><div class="desc">wool, two-piece</div><div class="price">€ 3.450</div><button class="add-btn">ADD</button></div>
+          </div>
+          <div class="product-card">
+            <div class="card-image"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&auto=format" alt="knit"></div>
+            <div class="card-detail"><h3>cashmere knit</h3><div class="desc">cream, ribbed</div><div class="price">€ 890</div><button class="add-btn">ADD</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- designer highlight -->
+      <div class="collection-banner">
+        <div class="banner-item">
+          <div class="small-heading">MARIA ÁLVAREZ</div>
+          <p class="desc" style="margin: 1rem 0;">Head of atelier, 12th collection</p>
+          <a href="#" class="gold-link" style="color: var(--gold-dark); border-bottom: 1px solid;">meet the designer →</a>
+        </div>
+        <div class="banner-item">
+          <div class="small-heading">COUTURE SUR MESURE</div>
+          <p class="desc" style="margin: 1rem 0;">made‑to‑order appointments</p>
+          <a href="#" class="gold-link" style="color: var(--gold-dark); border-bottom: 1px solid;">enquire →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP page -->
+  <div id="shop-page" class="page">
+    <div class="section">
+      <div class="section-header">
+        <h2>COLLECTION</h2>
+        <span style="color:var(--stone);">48 pièces</span>
+      </div>
+      <div class="grid-4">
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=600" alt="shirt"></div><div class="card-detail"><h3>linen shirt</h3><div class="desc">white, relaxed</div><div class="price">€ 540</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600" alt="jacket"></div><div class="card-detail"><h3>leather biker</h3><div class="desc">lamb leather</div><div class="price">€ 2.890</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1584036570351-b307b61076c4?w=600" alt="trousers"></div><div class="card-detail"><h3>wool trousers</h3><div class="desc">charcoal</div><div class="price">€ 720</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1594633313593-bab3825d0c8d?w=600" alt="dress"></div><div class="card-detail"><h3>satin slip</h3><div class="desc">emerald</div><div class="price">€ 1.120</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1556306535-38ebec8f1c5e?w=600" alt="shoes"></div><div class="card-detail"><h3>leather loafers</h3><div class="desc">tan, horsebit</div><div class="price">€ 890</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1566204773863-c6a8c16fd866?w=600" alt="bag"></div><div class="card-detail"><h3>canvas tote</h3><div class="desc">leather trim</div><div class="price">€ 650</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1523380744952-b7e00e6e2ffa?w=600" alt="sunglasses"></div><div class="card-detail"><h3>aviator</h3><div class="desc">gold frame</div><div class="price">€ 420</div><button class="add-btn">ADD</button></div></div>
+        <div class="product-card"><div class="card-image"><img src="https://images.unsplash.com/photo-1602810318661-46d6e0577c0a?w=600" alt="watch"></div><div class="card-detail"><h3>minimal watch</h3><div class="desc">mesh strap</div><div class="price">€ 1.750</div><button class="add-btn">ADD</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY page (designer gallery) -->
+  <div id="gallery-page" class="page">
+    <div class="section">
+      <div class="section-header"><h2>ATELIER</h2><span>artisans</span></div>
+      <div style="display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;">
+        <div style="background:white;"><img src="https://images.unsplash.com/photo-1575377672227-8f54af8c5275?w=600&auto=format" style="width:100%; aspect-ratio:1/1; object-fit:cover;"><div style="padding:1.5rem;"><h3>Y. HIRANO</h3><p class="desc">textile innovation</p></div></div>
+        <div style="background:white;"><img src="https://images.unsplash.com/photo-1603575448368-1997b94d4c0f?w=600&auto=format" style="width:100%; aspect-ratio:1/1; object-fit:cover;"><div style="padding:1.5rem;"><h3>LEA K.</h3><p class="desc">structural tailoring</p></div></div>
+        <div style="background:white;"><img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb9?w=600&auto=format" style="width:100%; aspect-ratio:1/1; object-fit:cover;"><div style="padding:1.5rem;"><h3>MAISON NOIR</h3><p class="desc">draping specialist</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT page -->
+  <div id="about-page" class="page">
+    <div class="section about-luxe">
+      <h2>FONDATION</h2>
+      <p style="font-size:1.2rem; max-width: 720px;">Étudre was established in Paris in 2016. We work exclusively with small ateliers that preserve handcraft techniques — each piece carries a serial number.</p>
+      <div style="height: 300px; background:#ccc; margin: 3rem 0;"><img src="https://images.unsplash.com/photo-1558769132-cb1e458b7528?w=1600&auto=format" style="width:100%; height:100%; object-fit:cover;" alt="studio"></div>
+      <p class="desc">The maison supports regenerative materials and full traceability.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT page -->
+  <div id="contact-page" class="page">
+    <div class="section contact-block">
+      <h2>CONTACT</h2>
+      <div class="contact-item"><i class="fas fa-map-pin"></i> 9 rue de Sévigné, 75004 Paris</div>
+      <div class="contact-item"><i class="fas fa-phone"></i> +33 1 42 77 19 08</div>
+      <div class="contact-item"><i class="fas fa-paper-plane"></i> studio@etudre.fr</div>
+      <div style="margin-top:2rem; background:#f0eae3; padding:2rem; text-align:center;">——— press & appointments ———</div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© ÉTUDRE — MMXXV</p>
+      <div class="social">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-pinterest"></i>
+        <i class="fab fa-vimeo"></i>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const pages = {
+        home: document.getElementById('home-page'),
+        shop: document.getElementById('shop-page'),
+        gallery: document.getElementById('gallery-page'),
+        about: document.getElementById('about-page'),
+        contact: document.getElementById('contact-page')
+      };
+      function activate(pageId) {
+        Object.values(pages).forEach(p => p.classList.remove('active-page'));
+        if(pages[pageId]) pages[pageId].classList.add('active-page');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if(link.dataset.page === pageId) link.classList.add('active');
+        });
+      }
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          activate(link.dataset.page);
+        });
+      });
+      activate('home');
+    })();
+  </script>
+</body>
+</html>
